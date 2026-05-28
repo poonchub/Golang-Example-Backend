@@ -151,3 +151,132 @@ curl http://localhost:8080/api/v1/users \
 - The project uses a layered request flow: Route -> Handler -> Service -> Repository -> Database.
 - Passwords are hashed using bcrypt.
 - JWT tokens are signed with a secret loaded from `.env`.
+
+## Swagger API Documentation
+
+This project includes Swagger/OpenAPI documentation using Swaggo.
+
+### Install Swagger CLI
+
+Install the `swag` CLI tool:
+
+```bash
+go install github.com/swaggo/swag/cmd/swag@latest
+```
+
+Add Go binary path to your shell if `swag` command is not found:
+
+```bash
+export PATH=$PATH:$(go env GOPATH)/bin
+```
+
+Verify installation:
+
+```bash
+swag --version
+```
+
+### Generate Swagger Documentation
+
+Generate Swagger files from annotations:
+
+```bash
+swag init -g cmd/server/main.go
+```
+
+After generation, a `docs/` folder will be created automatically:
+
+```text
+docs/
+ ├── docs.go
+ ├── swagger.json
+ └── swagger.yaml
+```
+
+### Swagger Route
+
+Swagger UI is available at:
+
+```text
+http://localhost:8080/swagger/index.html
+```
+
+### Enable Swagger in Router
+
+Swagger route is registered in `internal/routes/router.go`:
+
+```go
+router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+```
+
+### Import Generated Docs
+
+Import the generated Swagger docs in `cmd/server/main.go`:
+
+```go
+import (
+    _ "github.com/poonchub_nanawan/Golong-Example-Backend/docs"
+)
+```
+
+### Swagger API Metadata
+
+Example Swagger configuration:
+
+```go
+// @title Golang Example Backend API
+// @version 1.0
+// @description REST API using Gin + GORM + PostgreSQL
+// @description This API provides authentication and user management features.
+
+// @host localhost:8080
+// @BasePath /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+```
+
+### Example Swagger Annotation
+
+Example endpoint documentation:
+
+```go
+// Register godoc
+// @Summary Register user
+// @Description Create a new user account
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Param request body dto.RegisterRequest true "Register Request"
+// @Success 201 {object} dto.AuthResponse
+// @Failure 400 {object} utils.ErrorResponse
+// @Router /auth/register [post]
+func (h *AuthHandler) Register(c *gin.Context) {
+```
+
+### Swagger Security
+
+Protected routes use JWT Bearer authentication.
+
+To authorize requests in Swagger UI:
+
+1. Open Swagger UI
+2. Click the `Authorize` button
+3. Enter:
+
+```text
+Bearer <YOUR_JWT_TOKEN>
+```
+
+4. Click `Authorize`
+
+You can now test protected endpoints directly from Swagger UI.
+
+### Regenerate Swagger Docs
+
+Whenever annotations are updated, regenerate Swagger docs:
+
+```bash
+swag init -g cmd/server/main.go
+```

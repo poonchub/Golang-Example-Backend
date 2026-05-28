@@ -26,6 +26,16 @@ func NewUserHandler(userService services.UserService) *UserHandler {
 }
 
 // GetProfile returns the current user's profile.
+// GetProfile godoc 
+// @Summary Get current user profile 
+// @Description Returns authenticated user profile 
+// @Tags users 
+// @Security BearerAuth 
+// @Produce json 
+// @Success 200 {object} dto.UserResponse 
+// @Failure 401 {object} map[string]interface{} 
+// @Failure 404 {object} map[string]interface{} 
+// @Router /users/profile [get]
 func (h *UserHandler) GetProfile(c *gin.Context) {
     userID, exists := utils.GetUserIDFromContext(c)
     if !exists {
@@ -43,6 +53,18 @@ func (h *UserHandler) GetProfile(c *gin.Context) {
 }
 
 // UpdateProfile updates the current user's profile.
+// UpdateProfile godoc 
+// @Summary Update current user profile 
+// @Description Update authenticated user profile information 
+// @Tags users 
+// @Security BearerAuth 
+// @Accept json 
+// @Produce json 
+// @Param request body dto.UpdateUserRequest true "Update User Payload" 
+// @Success 200 {object} dto.UserResponse 
+// @Failure 400 {object} map[string]interface{} 
+// @Failure 401 {object} map[string]interface{} 
+// @Router /users/profile [put]
 func (h *UserHandler) UpdateProfile(c *gin.Context) {
     userID, exists := utils.GetUserIDFromContext(c)
     if !exists {
@@ -71,6 +93,16 @@ func (h *UserHandler) UpdateProfile(c *gin.Context) {
 }
 
 // DeleteUser deletes the current user account.
+// DeleteUser godoc 
+// @Summary Delete current user 
+// @Description Delete authenticated user account 
+// @Tags users 
+// @Security BearerAuth 
+// @Produce json 
+// @Success 204 
+// @Failure 400 {object} map[string]interface{} 
+// @Failure 401 {object} map[string]interface{} 
+// @Router /users/profile [delete]
 func (h *UserHandler) DeleteUser(c *gin.Context) {
     userID, exists := utils.GetUserIDFromContext(c)
     if !exists {
@@ -87,6 +119,15 @@ func (h *UserHandler) DeleteUser(c *gin.Context) {
 }
 
 // GetAllUsers returns a list of all users.
+// GetAllUsers godoc 
+// @Summary Get all users 
+// @Description Returns all registered users 
+// @Tags users 
+// @Security BearerAuth 
+// @Produce json 
+// @Success 200 {array} dto.UserResponse 
+// @Failure 500 {object} map[string]interface{} 
+// @Router /users [get]
 func (h *UserHandler) GetAllUsers(c *gin.Context) {
     users, err := h.userService.GetAllUsers()
     if err != nil {

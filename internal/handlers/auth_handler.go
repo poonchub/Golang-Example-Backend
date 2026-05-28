@@ -26,6 +26,16 @@ func NewAuthHandler(authService services.AuthService) *AuthHandler {
 }
 
 // Register creates a new user account.
+// Register godoc 
+// @Summary Register new user 
+// @Description Create a new user account 
+// @Tags auth 
+// @Accept json 
+// @Produce json 
+// @Param request body dto.RegisterRequest true "Register Payload" 
+// @Success 201 {object} dto.AuthResponse 
+// @Failure 400 {object} map[string]interface{} 
+// @Router /auth/register [post]
 func (h *AuthHandler) Register(c *gin.Context) {
     var payload dto.RegisterRequest
     if err := c.ShouldBindJSON(&payload); err != nil {
@@ -48,6 +58,17 @@ func (h *AuthHandler) Register(c *gin.Context) {
 }
 
 // Login authenticates a user and returns a JWT token.
+// Login godoc 
+// @Summary Login user 
+// @Description Authenticate user and return JWT token 
+// @Tags auth 
+// @Accept json 
+// @Produce json 
+// @Param request body dto.LoginRequest true "Login Payload" 
+// @Success 200 {object} dto.AuthResponse 
+// @Failure 400 {object} map[string]interface{} 
+// @Failure 401 {object} map[string]interface{} 
+// @Router /auth/login [post]
 func (h *AuthHandler) Login(c *gin.Context) {
     var payload dto.LoginRequest
     if err := c.ShouldBindJSON(&payload); err != nil {

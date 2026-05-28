@@ -1,3 +1,15 @@
+// @title Golang Example Backend API
+// @version 1.0
+// @description REST API using Gin + GORM + PostgreSQL
+// @description This API provides authentication and user management features.
+
+// @host localhost:8080
+// @BasePath /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+
 package main
 
 import (
@@ -13,6 +25,8 @@ import (
     "github.com/poonchub_nanawan/Golong-Example-Backend/internal/routes"
     "github.com/poonchub_nanawan/Golong-Example-Backend/internal/services"
     "github.com/poonchub_nanawan/Golong-Example-Backend/internal/utils"
+
+    _ "github.com/poonchub_nanawan/Golong-Example-Backend/docs"
 )
 
 func main() {
